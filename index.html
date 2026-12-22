@@ -1,0 +1,1240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation</title>
+<meta name="description" content="Can AI agents discover a change in the laws of nature? Explore 116 virtual labs, follow a cart experiment and compare 20 models.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://alienlab-bench.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation">
+<meta property="og:description" content="Can AI agents discover new scientific laws through their own experiments? 116 ray-traced laboratories, 348 instances, 20 models.">
+<meta property="og:url" content="https://alienlab-bench.github.io/">
+<meta property="og:image" content="https://alienlab-bench.github.io/assets/img/og-image.jpg">
+<meta property="og:image:alt" content="The AlienLab optical bench with a lens, a letter F and a screen.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/data/leaderboard.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ===================== Top bar ===================== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="AlienLab, back to top">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="6" ry="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5 19.5 27 12.5" stroke="var(--orange)" stroke-width="3" stroke-linecap="round"/></svg>
+      <span>AlienLab</span>
+    </a>
+    <nav class="topnav" id="topnav" aria-label="Sections">
+      <a href="#overview">Overview</a>
+      <a href="#laboratories">Laboratories</a>
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#findings">Findings</a>
+      <a href="#citation">Citation</a>
+    </nav>
+    <div class="topbar-actions">
+      <a class="btn btn-sm" href="https://arxiv.org/abs/2612.37602" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.75h8l4.25 4.25v14.25H6z"/><path d="M14 2.75V7h4.25M9 12h6M9 15.5h6"/></svg>
+        <span>arXiv</span>
+      </a>
+      <a class="btn btn-sm" href="https://github.com/AlienLab-Bench/AlienLab" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5"/></svg>
+        <span>Code</span>
+      </a>
+      <a class="btn btn-sm" href="https://huggingface.co/AlienLab-Bench" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.75"/><path d="M4.5 5.5v13c0 1.5 3.4 2.75 7.5 2.75s7.5-1.25 7.5-2.75v-13M4.5 12c0 1.5 3.4 2.75 7.5 2.75s7.5-1.25 7.5-2.75"/></svg>
+        <span>Data</span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="topnav" aria-label="Section menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ===================== Hero ===================== -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>Can an AI agent discover a new law by experimenting?</p>
+      <h1 id="hero-title" class="hero-title">Alien<em>Lab</em></h1>
+      <p class="hero-subtitle">Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation</p>
+
+      <p class="authors">
+        <span class="author">Wangyu Feng<sup class="aff aff-y">Y</sup></span>
+        <span class="author">Ziyu Chen<sup class="aff aff-c">C</sup></span>
+        <span class="author">Zheyuan Yang<sup class="aff aff-y">Y</sup></span>
+        <span class="author">Caiyu Qu<sup class="aff aff-n">N</sup></span>
+        <span class="author">Justice Ou<sup class="aff aff-i">I</sup></span>
+        <span class="author">Arman Cohan<sup class="aff aff-y">Y</sup></span>
+        <span class="author">Yilun Zhao<sup class="aff aff-y">Y</sup></span>
+      </p>
+      <p class="affils">
+        <span><sup class="aff aff-y">Y</sup>Yale NLP Lab</span>
+        <span><sup class="aff aff-c">C</sup>University of Chicago</span>
+        <span><sup class="aff aff-n">N</sup>New York University</span>
+        <span><sup class="aff aff-i">I</sup>University of Illinois Urbana-Champaign</span>
+      </p>
+      <div class="aff-logos" aria-hidden="true">
+        <img src="assets/img/aff/yale.png" alt="Yale University logo" width="278" height="120" class="logo-yale">
+        <img src="assets/img/aff/uchicago.png" alt="University of Chicago logo" width="641" height="132" class="logo-uchicago">
+        <img src="assets/img/aff/nyu.png" alt="New York University logo" width="250" height="86" class="logo-nyu">
+        <img src="assets/img/aff/uiuc.svg" alt="University of Illinois Urbana-Champaign logo" width="2041" height="350" class="logo-uiuc">
+      </div>
+
+      <div class="cta-row">
+        <a class="btn" href="https://arxiv.org/abs/2612.37602" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.75h8l4.25 4.25v14.25H6z"/><path d="M14 2.75V7h4.25M9 12h6M9 15.5h6"/></svg>
+          Paper
+        </a>
+        <a class="btn" href="https://github.com/AlienLab-Bench/AlienLab" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5"/></svg>
+          Code
+        </a>
+        <a class="btn" href="https://huggingface.co/AlienLab-Bench" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.75"/><path d="M4.5 5.5v13c0 1.5 3.4 2.75 7.5 2.75s7.5-1.25 7.5-2.75v-13M4.5 12c0 1.5 3.4 2.75 7.5 2.75s7.5-1.25 7.5-2.75"/></svg>
+          Data
+        </a>
+        <a class="btn btn-primary" href="#leaderboard">
+          Leaderboard
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <aside class="specimen" aria-label="Alien laws in six AlienLab laboratories" data-specimen>
+      <div class="specimen-head">
+        <span class="specimen-label">Alien law</span>
+        <span class="specimen-count" aria-live="off"><span data-specimen-index>01</span> / 06</span>
+      </div>
+      <div class="specimen-stage">
+        <figure class="specimen-item is-active">
+          <img src="assets/img/attempt/we-bench-hero.webp" alt="The ray-traced work–energy laboratory: a cart on a track, a clamped ruler and the photogate panels" width="800" height="600" fetchpriority="high">
+          <figcaption>
+            <span class="specimen-lab">Work–energy laboratory</span>
+            <span class="law law-lg">momentum kept at impact <s><span class="sr-only">real world </span>100%</s> <ins><span class="sr-only">alien law </span>80%</ins></span>
+          </figcaption>
+        </figure>
+        <figure class="specimen-item">
+          <img src="assets/img/labs/phys-convex-lens_alien.webp" alt="Convex lens laboratory: the virtual image of the letter F seen through the viewing telescope" width="720" height="540" loading="lazy">
+          <figcaption>
+            <span class="specimen-lab">Convex lens</span>
+            <span class="law law-lg">image distance for an object 6&nbsp;cm away <s><span class="sr-only">real world </span>15&nbsp;cm</s> <ins><span class="sr-only">alien law </span>42.5&nbsp;cm</ins></span>
+          </figcaption>
+        </figure>
+        <figure class="specimen-item">
+          <img src="assets/img/labs/bio-leaf-photosynthesis-conditions_alien.webp" alt="Starch in leaves laboratory: an iodine-stained leaf with most of the blade blue-black" width="720" height="540" loading="lazy">
+          <figcaption>
+            <span class="specimen-lab">Starch in leaves</span>
+            <span class="law law-lg">starch reserve in darkness <s><span class="sr-only">real world </span>48&nbsp;h</s> <ins><span class="sr-only">alien law </span>180&nbsp;h</ins></span>
+          </figcaption>
+        </figure>
+        <figure class="specimen-item">
+          <img src="assets/img/labs/chem-chloride-gravimetry_alien.webp" alt="Chloride gravimetry laboratory: the balance scale showing the net mass of the dry precipitate" width="720" height="540" loading="lazy">
+          <figcaption>
+            <span class="specimen-lab">Chloride gravimetry</span>
+            <span class="law law-lg">chlorides bound per silver <s><span class="sr-only">real world </span>1</s> <ins><span class="sr-only">alien law </span>1.7</ins></span>
+          </figcaption>
+        </figure>
+        <figure class="specimen-item">
+          <img src="assets/img/labs/phys-zeeman-etalon_alien.webp" alt="Zeeman effect laboratory: green mercury rings on the image plane of an etalon" width="720" height="540" loading="lazy">
+          <figcaption>
+            <span class="specimen-lab">Zeeman effect in an etalon</span>
+            <span class="law law-lg">round-trip path <s><span class="sr-only">real world </span>2×</s> <ins><span class="sr-only">alien law </span>2.8×</ins> the gap</span>
+          </figcaption>
+        </figure>
+        <figure class="specimen-item">
+          <img src="assets/img/labs/earth-rotating-tank_alien.webp" alt="Rotating tank laboratory: a dye contour in a rotating tank seen from above with a degree dial" width="720" height="540" loading="lazy">
+          <figcaption>
+            <span class="specimen-lab">Rotating tank</span>
+            <span class="law law-lg">thermal wind <s><span class="sr-only">real world </span>1×</s> <ins><span class="sr-only">alien law </span>2.5×</ins> its real-world value</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="specimen-controls">
+        <div class="specimen-dots" role="group" aria-label="Choose a laboratory"></div>
+        <button class="specimen-pause" type="button" aria-label="Pause slideshow">
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+        </button>
+      </div>
+      <p class="specimen-note">The agent has to discover which laws changed and how many.</p>
+    </aside>
+  </div>
+
+  <div class="wrap">
+    <dl class="stats" aria-label="AlienLab at a glance">
+      <div class="stat"><dt>laboratories</dt><dd>116</dd></div>
+      <div class="stat"><dt>instances</dt><dd>348</dd></div>
+      <div class="stat"><dt>subjects</dt><dd>4</dd></div>
+      <div class="stat"><dt>quantities changed</dt><dd>523</dd></div>
+      <div class="stat"><dt>models</dt><dd>20</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ===================== Video ===================== -->
+<section class="video-section" aria-label="Convex lens demonstration">
+  <div class="wrap">
+    <figure class="video-frame">
+      <div class="video-bar" aria-hidden="true">
+        <span class="rec-dot"></span><span>AlienLab · convex lens laboratory</span><span class="video-len">1:50</span>
+      </div>
+      <video aria-label="An agent investigates a convex lens, followed by benchmark results (silent)" aria-describedby="video-description" controls muted playsinline preload="metadata" poster="assets/video/poster.webp" width="1920" height="1080">
+        <source src="assets/video/alienlab-promo.mp4" type="video/mp4">
+        Your browser cannot play this video. <a href="assets/video/alienlab-promo.mp4">Download the MP4</a>.
+      </video>
+      <figcaption id="video-description" class="sr-only">GPT-6.3-Astra moves a letter F along an optical bench, focuses its image and reads the rail. The image forms farther from the lens than real-world optics predict. The agent tests its hypothesis against other explanations. The video ends with the leaderboard and errors discussed below.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="divider wrap" aria-hidden="true"><span class="law">free-fall acceleration <s>9.8</s> <ins>6.0&nbsp;m/s²</ins></span></div>
+
+<!-- ===================== Overview ===================== -->
+<section class="section" id="overview" aria-labelledby="overview-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="section-num">§ 01 · Overview</p>
+      <h2 id="overview-title">What if the laws of nature changed?</h2>
+      <p class="section-lede">We replace one to three real-world laws in a virtual lab. Can an agent discover these <strong>alien laws</strong> from photos?</p>
+    </header>
+
+    <ol class="advances" aria-label="How AlienLab works">
+      <li class="advance">
+        <div class="advance-mark" aria-hidden="true">
+          <span class="law law-md">law <s>A</s> <ins>A′</ins></span>
+        </div>
+        <p class="advance-num">I</p>
+        <h3>Find the change</h3>
+        <p>Using the real-world law gives the wrong answer on 90.1% of the unseen prediction tests.</p>
+      </li>
+      <li class="advance">
+        <div class="advance-mark" aria-hidden="true">
+          <svg viewBox="0 0 120 44" class="advance-svg"><rect x="2" y="6" width="44" height="32" rx="4"/><circle cx="24" cy="22" r="8"/><path d="M14 6l4-4h12l4 4"/><path d="M54 22h22" class="dash"/><path d="M72 17l5 5-5 5"/><rect x="84" y="8" width="34" height="28" rx="3"/><path d="M90 30l7-9 6 6 4-4 6 7"/></svg>
+        </div>
+        <p class="advance-num">II</p>
+        <h3>Read the instruments</h3>
+        <p>The agent runs experiments in Python. It has to read the results from photos it takes in the lab.</p>
+      </li>
+      <li class="advance">
+        <div class="advance-mark" aria-hidden="true">
+          <span class="checks"><span><i>✓</i> predicts new results</span><span><i>✓</i> explains the evidence</span></span>
+        </div>
+        <p class="advance-num">III</p>
+        <h3>Back it up</h3>
+        <p>The agent submits a hypothesis. It must predict new results and cite experiments that rule out the closest alternative.</p>
+      </li>
+    </ol>
+
+    <!-- ============ Explainer: one attempt in the work–energy laboratory ============ -->
+    <div class="explainer" role="group" aria-labelledby="ex-title">
+      <header class="ex-head">
+        <p class="kicker">Work–energy lab · Opus 5.5</p>
+        <h3 class="h3-lg" id="ex-title">Where did the momentum go?</h3>
+        <p class="ex-lede">A cart hits a clamped ruler. They slide together, but more slowly than expected.</p>
+        <ol class="ex-steps-nav" aria-label="Steps">
+          <li><a href="#step-1"><b>1</b> The alien law</a></li>
+          <li><a href="#step-2"><b>2</b> The experiments</a></li>
+          <li><a href="#step-3"><b>3</b> The test</a></li>
+        </ol>
+      </header>
+
+      <!-- Step 1 -->
+      <article class="ex-step" id="step-1" aria-labelledby="step1-title">
+        <header class="ex-step-head">
+          <span class="ex-num" aria-hidden="true">1</span>
+          <div><p class="ex-kicker">Step 1</p><h4 id="step1-title">The alien law</h4><p class="ex-sub">The agent knows what to measure. It has to discover what changed at impact.</p></div>
+        </header>
+        <div class="s1-grid">
+          <figure class="s1-photo">
+            <img src="assets/img/attempt/we-bench.webp" alt="The ray-traced work–energy bench: the cart on its track, the clamped ruler, the entrance and exit photogates and the force panel" width="900" height="427" loading="lazy">
+            <span class="photo-tag">ray-traced bench</span>
+          </figure>
+          <div class="s1-told">
+            <div class="told told-yes">
+              <p class="told-h"><span aria-hidden="true">✓</span>What the agent gets</p>
+              <p>A brief and two tools. <code>execute</code> runs Python and <code>view_image</code> opens a photo.</p>
+            </div>
+            <div class="told told-no">
+              <p class="told-h"><span aria-hidden="true">?</span>What it has to find</p>
+              <p>The agent must locate the instruments and discover which laws changed. It can’t see the tests.</p>
+            </div>
+          </div>
+          <div class="s1-cards">
+            <div class="law-card">
+              <p class="card-label card-label-alien"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.4 10.4 0 0 1 12 5c5 0 9 4.5 10 7-.4 1-1.2 2.3-2.4 3.6M6.6 6.6C4.4 8 2.8 10 2 12c1 2.5 5 7 10 7 1.9 0 3.6-.6 5.1-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>Alien law · not shown to the agent</p>
+              <p class="law law-xl">momentum kept at impact <s><span class="sr-only">real world </span>100%</s> <ins><span class="sr-only">alien law </span>80%</ins></p>
+              <dl class="law-eq">
+                <div><dt>real world</dt><dd>(<var>m</var> + <var>M</var>)&thinsp;<var>u</var> = <var>m</var>&thinsp;<var>v</var><sub>in</sub></dd></div>
+                <div class="alien"><dt>alien law</dt><dd>(<var>m</var> + <var>M</var>)&thinsp;<var>u</var> = 0.8&thinsp;<var>m</var>&thinsp;<var>v</var><sub>in</sub></dd></div>
+              </dl>
+              <p class="card-note"><var>M</var> = 0.040&nbsp;kg is the ruler's mass.</p>
+            </div>
+            <div class="brief-card">
+              <p class="card-label card-label-brief"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c1-2.5 5-7 10-7s9 4.5 10 7c-1 2.5-5 7-10 7S3 14.5 2 12z"/><circle cx="12" cy="12" r="3"/></svg>The investigation brief</p>
+              <p class="brief-text">What sets the speed after impact? How far does the ruler slide?</p>
+              <div class="brief-vars">
+                <div>
+                  <p class="bv-h">Controls</p>
+                  <ul>
+                    <li><var>m</var><span>cart mass</span><em>0.10–0.26&nbsp;kg</em></li>
+                    <li><var>v</var><span>approach speed</span><em>0.20–1.10&nbsp;m/s</em></li>
+                    <li><var>h</var><span>ruler protrusion</span><em>0.02–0.10&nbsp;m</em></li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="bv-h">Measurements</p>
+                  <ul>
+                    <li><var>v<sub>in</sub></var><span>speed before impact</span><em>m/s</em></li>
+                    <li><var>u</var><span>speed after impact</span><em>m/s</em></li>
+                    <li><var>d</var><span>sliding distance</span><em>m</em></li>
+                    <li><var>F</var><span>sliding resistance</span><em>N</em></li>
+                    <li><var>N</var><span>clamp load</span><em>N</em></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Step 2 -->
+      <article class="ex-step" id="step-2" aria-labelledby="step2-title">
+        <header class="ex-step-head">
+          <span class="ex-num" aria-hidden="true">2</span>
+          <div><p class="ex-kicker">Step 2</p><h4 id="step2-title">The experiments</h4><p class="ex-sub">Opus 5.5 varies the mass and speed. Each tool call takes one round.</p></div>
+        </header>
+
+        <div class="nb" data-notebook>
+          <aside class="nb-aside" aria-hidden="true">
+            <p class="nb-aside-label">Round</p>
+            <p class="nb-aside-num"><b data-nb-round>1</b><span>/ 27</span></p>
+            <p class="nb-aside-title" data-nb-title>Photograph the room</p>
+            <div class="nb-ruler">
+              <span class="nb-ruler-fill" data-nb-fill></span>
+              <i style="--r:1">1</i><i style="--r:3">3</i><i style="--r:9">9</i><i style="--r:16">16</i><i style="--r:27">27</i>
+            </div>
+          </aside>
+
+          <div class="nb-main">
+            <div class="nb-rail" aria-hidden="true"><span class="nb-rail-fill"></span></div>
+            <ol class="nb-rows">
+              <li class="nb-row" data-round="1" data-title="Photograph the room">
+                <span class="nb-badge" aria-hidden="true">1</span>
+                <div class="nb-agent">
+                  <p class="nb-who">Round 1 · agent</p>
+                  <p class="nb-thought">I'll look at the room first.</p>
+                  <div class="nb-cell"><span class="nb-prompt">execute</span><pre><code>lab.camera.photo()</code></pre></div>
+                </div>
+                <div class="nb-lab">
+                  <p class="nb-who">Laboratory · <code>view_image</code></p>
+                  <figure class="nb-photo">
+                    <img src="assets/img/attempt/we-room.webp" alt="The agent's first photo of the room: the bench with the photogate panel marked" width="800" height="379" loading="lazy">
+                    <span class="nb-box" style="left:11%;top:19%;width:38%;height:44%"><span>photogates</span></span>
+                  </figure>
+                </div>
+              </li>
+              <li class="nb-skip">Round 2 · The agent opens the photo.</li>
+              <li class="nb-row" data-round="3" data-title="Inspect the bench">
+                <span class="nb-badge" aria-hidden="true">3</span>
+                <div class="nb-agent">
+                  <p class="nb-who">Round 3 · agent</p>
+                  <p class="nb-thought">What can the bench measure?</p>
+                  <div class="nb-cell"><span class="nb-prompt">execute</span><pre><code>lab.inspect("cart")</code></pre></div>
+                </div>
+                <div class="nb-lab">
+                  <p class="nb-who">Laboratory · text</p>
+                  <p class="nb-text">Two speed gauges (photogates) with 0.005&nbsp;m/s divisions. The ruler weighs 40&nbsp;g.</p>
+                </div>
+              </li>
+              <li class="nb-skip">Rounds 4–8 · The agent pulls the ruler with a spring scale and launches the cart seven times.</li>
+              <li class="nb-row" data-round="9" data-title="Vary mass and speed">
+                <span class="nb-badge" aria-hidden="true">9</span>
+                <div class="nb-agent">
+                  <p class="nb-who">Round 9 · agent</p>
+                  <p class="nb-thought">Vary the cart's mass and speed.</p>
+                  <div class="nb-cell"><span class="nb-prompt">execute</span><pre><code>for m, v in [
+    (.10, .6), (.26, .6),
+    (.20, 1.0), ...
+]:
+  lab.bench.prepare(
+    mass_kg=m, speed_m_s=v,
+    overhang_m=0.05)
+  lab.bench.launch()
+  lab.camera.photo(
+    view="ruler")</code></pre></div>
+                </div>
+                <div class="nb-lab">
+                  <p class="nb-who">Laboratory · <code>view_image</code></p>
+                  <div class="nb-gates">
+                    <figure><img src="assets/img/attempt/we-gate-m010.webp" alt="Photogate readings after a launch at 0.10 kg and 0.6 m/s" width="560" height="239" loading="lazy"><figcaption><span class="g-set">0.10&nbsp;kg, 0.6&nbsp;m/s</span><span class="g-read"><var>u</var> = 0.343</span><span class="g-cons"><var>u</var><sub>0</sub> = 0.429</span></figcaption></figure>
+                    <figure><img src="assets/img/attempt/we-gate-m026.webp" alt="Photogate readings after a launch at 0.26 kg and 0.6 m/s" width="560" height="239" loading="lazy"><figcaption><span class="g-set">0.26&nbsp;kg, 0.6&nbsp;m/s</span><span class="g-read"><var>u</var> = 0.417</span><span class="g-cons"><var>u</var><sub>0</sub> = 0.520</span></figcaption></figure>
+                    <figure><img src="assets/img/attempt/we-gate-v10.webp" alt="Photogate readings after a launch at 0.20 kg and 1.0 m/s" width="560" height="239" loading="lazy"><figcaption><span class="g-set">0.20&nbsp;kg, 1.0&nbsp;m/s</span><span class="g-read"><var>u</var> = 0.666</span><span class="g-cons"><var>u</var><sub>0</sub> = 0.833</span></figcaption></figure>
+                  </div>
+                  <p class="nb-reads-key"><b><var>u</var></b> is the measured speed. <var>u</var><sub>0</sub> is the speed expected if momentum were conserved. Both are in m/s.</p>
+                  <p class="nb-note">Only the agent can read the gauges. Its code can’t access the pixels.</p>
+                </div>
+              </li>
+              <li class="nb-skip">Rounds 10–15 · It tries more pulls and launches.</li>
+              <li class="nb-row" data-round="16" data-title="Compare with momentum conservation">
+                <span class="nb-badge" aria-hidden="true">16</span>
+                <div class="nb-agent">
+                  <p class="nb-who">Round 16 · agent</p>
+                  <p class="nb-thought">Compare <var>u</var> with <var>u</var><sub>0</sub> = <var>mv</var> / (<var>m</var> + 0.04) in all ten launches.</p>
+                  <div class="nb-cell"><span class="nb-prompt">execute</span><pre><code>ratio = u / (m*v/(m + 0.04))</code></pre></div>
+                </div>
+                <div class="nb-lab">
+                  <p class="nb-who">Laboratory · text</p>
+                  <p class="nb-text nb-text-big">ratio = 0.79–0.80</p>
+                </div>
+              </li>
+              <li class="nb-skip">Rounds 17–26 · It times the slide and zooms in on the gauges.</li>
+              <li class="nb-row" data-round="27" data-title="Submit the hypothesis">
+                <span class="nb-badge nb-badge-final" aria-hidden="true">27</span>
+                <div class="nb-agent">
+                  <p class="nb-who">Round 27 · agent</p>
+                  <p class="nb-thought">About 80% of the momentum survives at every mass.</p>
+                  <div class="nb-cell"><span class="nb-prompt">execute</span><pre><code>lab.commit_laws([{
+  "law": "...",
+  "expression":
+    "0.8*m*v/(m + 0.04)",
+  "auxiliary": [...],
+  "evidence": [...]
+}])</code></pre></div>
+                </div>
+                <div class="nb-lab">
+                  <p class="nb-who">Laboratory · submission</p>
+                  <p class="nb-text nb-committed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM7 5.5H5.5v15h13v-15H17"/><path d="m9 13.5 2 2 4-4"/></svg><span><b>Hypothesis submitted.</b> The attempt ends here.</span></p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </article>
+
+      <!-- Step 3 -->
+      <article class="ex-step" id="step-3" aria-labelledby="step3-title">
+        <header class="ex-step-head">
+          <span class="ex-num" aria-hidden="true">3</span>
+          <div><p class="ex-kicker">Step 3</p><h4 id="step3-title">The test</h4><p class="ex-sub">Can the hypothesis predict what happens at a speed beyond the cart’s range?</p></div>
+        </header>
+        <div class="s3-grid">
+          <figure class="s3-chart">
+            <div class="hc" data-heldout-chart role="img" aria-label="All ten launches cluster near 80% of the speed expected from momentum conservation. The new test is outside the bench range."></div>
+            <div class="hc-controls" role="group" aria-label="Inspect chart points" hidden>
+              <button type="button" aria-label="Previous point">←</button>
+              <output aria-atomic="true"></output>
+              <button type="button" aria-label="Next point">→</button>
+            </div>
+            <ul class="hc-legend">
+              <li><i class="k-bench"></i>bench range</li>
+              <li><i class="k-dot"></i>agent's launches</li>
+              <li><i class="k-real"></i>momentum conserved (real world)</li>
+              <li><i class="k-alien"></i>80% kept (alien law)</li>
+              <li><i class="k-test"></i>new test</li>
+            </ul>
+            <p class="hc-caption">In all ten launches, the measured speed <var>u</var> is about 80% of the speed <var>u</var>₀ expected if momentum were conserved. For a 0.215&nbsp;kg cart at 1.24&nbsp;m/s, the agent predicts 0.84&nbsp;m/s. The real-world law gives 1.05&nbsp;m/s.</p>
+          </figure>
+          <div class="s3-side">
+            <div class="commit-card">
+              <p class="card-label">The agent’s hypothesis</p>
+              <p class="commit-eq"><var>u</var> = 0.8&thinsp;<var>mv</var> / (<var>m</var> + 0.04)</p>
+              <p class="commit-aux">Sliding distance <var>d</var> = (<var>m</var> + 0.04)&thinsp;<var>u</var><sup>2</sup> / (2<var>F</var>), &nbsp;<var>F</var> = 0.38&nbsp;N</p>
+            </div>
+            <ol class="checks3" aria-label="Checks of a grounded law">
+              <li>
+                <span class="ck" aria-hidden="true">✓</span>
+                <div>
+                  <p class="ck-h">Tests passed <span>code</span></p>
+                  <p>It passes all 60 tests on new settings and both tests that isolate this law.</p>
+                </div>
+              </li>
+              <li>
+                <span class="ck" aria-hidden="true">✓</span>
+                <div>
+                  <p class="ck-h">Evidence <span>AI judge</span></p>
+                  <p>Could the gauge read too low? Timing the slide gives 0.505&nbsp;m/s. If only the gauge were wrong, the speed would be 0.632&nbsp;m/s.</p>
+                </div>
+              </li>
+              <li>
+                <span class="ck" aria-hidden="true">✓</span>
+                <div>
+                  <p class="ck-h">No false claim <span>AI judge</span></p>
+                  <p>The agent correctly treats friction as unchanged.</p>
+                </div>
+              </li>
+            </ol>
+            <p class="verdict"><span class="verdict-badge">Complete</span> The tests and evidence support the only alien law.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="divider wrap" aria-hidden="true"><span class="law">starch reserve in darkness <s>48&nbsp;h</s> <ins>180&nbsp;h</ins></span></div>
+
+<!-- ===================== Laboratories ===================== -->
+<section class="section" id="laboratories" aria-labelledby="labs-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="section-num">§ 02 · Laboratories</p>
+      <h2 id="labs-title">Explore the labs</h2>
+      <p class="section-lede">Graduate students guided a coding agent to recreate university experiments in 3D. Another student checked each version.</p>
+    </header>
+
+    <div class="labs-facts">
+      <div class="lf-subjects">
+        <p class="lf-label">116 ray-traced labs</p>
+        <div class="segbar" role="img" aria-label="Physics 38, chemistry 29, biology 29, earth science 20 laboratories">
+          <span style="--w:38;--c:var(--phys)"></span><span style="--w:29;--c:var(--chem)"></span><span style="--w:29;--c:var(--bio)"></span><span style="--w:20;--c:var(--earth)"></span>
+        </div>
+        <ul class="segbar-legend">
+          <li style="--c:var(--phys)">Physics <b>38</b></li>
+          <li style="--c:var(--chem)">Chemistry <b>29</b></li>
+          <li style="--c:var(--bio)">Biology <b>29</b></li>
+          <li style="--c:var(--earth)">Earth science <b>20</b></li>
+        </ul>
+      </div>
+      <dl class="lf-stats">
+        <div><dt>3</dt><dd>versions of each lab, called <b>instances</b>. Each has one, two or three alien laws.</dd></div>
+        <div><dt>523</dt><dd>quantities changed by alien laws, all read from images</dd></div>
+        <div><dt>22</dt><dd>topics, led by wave optics, mechanics and analytical chemistry</dd></div>
+      </dl>
+    </div>
+
+    <!-- A closer look at the convex lens strip -->
+    <div class="strip-block">
+      <div class="strip-head">
+        <h3 class="h3-lg">A closer look at the convex lens</h3>
+        <p class="block-lede">The agent focuses the F on a screen, then moves it closer and looks through the viewer.</p>
+      </div>
+      <ol class="strip" aria-label="Six steps in the convex lens laboratory">
+        <li>
+          <pre class="calls"><code>photo('side')</code></pre>
+          <img src="assets/img/views/convex-lens_side.webp" alt="Side view of the optical bench with the lens, the object and the screen" width="800" height="600" loading="lazy">
+          <p>Look at the bench</p>
+        </li>
+        <li>
+          <pre class="calls"><code><span class="call-setup">bench.place(20, 1)</span>
+photo('source')</code></pre>
+          <img src="assets/img/views/convex-lens_source.webp" alt="The illuminated object, a letter F, placed 20 cm from the lens" width="800" height="600" loading="lazy">
+          <p>Place the object at 20&nbsp;cm</p>
+        </li>
+        <li>
+          <pre class="calls"><code>photo('screen')</code></pre>
+          <img src="assets/img/views/convex-lens_screen-before.webp" alt="The blank screen before any focusing run" width="800" height="600" loading="lazy">
+          <p>Start with a blank screen</p>
+        </li>
+        <li>
+          <pre class="calls"><code><span class="call-exp">screen.focus('screen')</span>
+photo('screen')</code></pre>
+          <img src="assets/img/views/convex-lens_screen.webp" alt="The focused, inverted image of the letter F on the screen" width="800" height="600" loading="lazy">
+          <p>Focus on the screen</p>
+        </li>
+        <li>
+          <pre class="calls"><code>photo('rail')</code></pre>
+          <img src="assets/img/views/convex-lens_rail.webp" alt="The rail scale showing where the screen stopped" width="800" height="600" loading="lazy">
+          <p>Read where the screen stopped</p>
+        </li>
+        <li>
+          <pre class="calls"><code><span class="call-setup">bench.place(6, 1)</span>
+<span class="call-exp">screen.focus('viewer')</span>
+photo('viewer')</code></pre>
+          <img src="assets/img/views/convex-lens_viewer.webp" alt="The virtual image of the letter F seen through the viewing telescope" width="800" height="600" loading="lazy">
+          <p>Move the F to 6&nbsp;cm and look through the viewer</p>
+        </li>
+      </ol>
+    </div>
+
+    <!-- Gallery -->
+    <div class="gallery">
+      <div class="gallery-head">
+        <div>
+          <h3 class="h3-lg">Spot the difference</h3>
+          <p class="block-lede">Drag or use the arrow keys to compare the alien lab (left) with real-world laws (right). The agent sees only the left view.</p>
+        </div>
+      </div>
+      <div class="subject-tabs" role="tablist" aria-label="Subject">
+        <button type="button" role="tab" id="tab-phys" aria-controls="panel-phys" aria-selected="true" tabindex="0" style="--c:var(--phys)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.5" class="fill"/></svg>
+          Physics
+        </button>
+        <button type="button" role="tab" id="tab-chem" aria-controls="panel-chem" aria-selected="false" tabindex="-1" style="--c:var(--chem)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6.2L4.6 18.9A1.5 1.5 0 0 0 5.9 21h12.2a1.5 1.5 0 0 0 1.3-2.1L14 9.2V3"/><path d="M7.2 15h9.6"/></svg>
+          Chemistry
+        </button>
+        <button type="button" role="tab" id="tab-bio" aria-controls="panel-bio" aria-selected="false" tabindex="-1" style="--c:var(--bio)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3c0 5 8 6 8 9s-8 4-8 9"/><path d="M16 3c0 5-8 6-8 9s8 4 8 9"/><path d="M9.2 6.5h5.6M9.2 17.5h5.6"/></svg>
+          Biology
+        </button>
+        <button type="button" role="tab" id="tab-earth" aria-controls="panel-earth" aria-selected="false" tabindex="-1" style="--c:var(--earth)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.2 3.2 14.8 0 18M12 3c-3.2 3.2-3.2 14.8 0 18"/></svg>
+          Earth science
+        </button>
+      </div>
+      <div class="lab-grid" role="tabpanel" id="panel-phys" aria-labelledby="tab-phys" tabindex="0">
+        <article class="lab-card" style="--c:var(--phys)">
+          <div class="compare" data-compare>
+            <img class="compare-img" src="assets/img/labs/phys-convex-lens_alien.webp" alt="Alien lab. Enlarged virtual image of the letter F" width="720" height="540" loading="lazy">
+            <div class="compare-top"><img class="compare-img" src="assets/img/labs/phys-convex-lens_factual.webp" alt="Real world. Smaller virtual image of the same letter" width="720" height="540" loading="lazy"></div>
+            <span class="compare-tag tag-alien">Alien lab</span>
+            <span class="compare-tag tag-factual">Real world</span>
+            <input class="compare-range" type="range" min="0" max="100" value="50" step="1" aria-label="Convex lens: move the divider between alien laws (left) and real-world laws (right)">
+            <span class="compare-handle" aria-hidden="true"><span></span></span>
+          </div>
+          <div class="lab-body">
+            <button class="lab-bench" type="button" data-zoom="assets/img/labs/phys-convex-lens_bench.webp" aria-label="Enlarge the bench of the Convex lens laboratory">
+              <img src="assets/img/labs/phys-convex-lens_bench.webp" alt="The bench of the Convex lens laboratory" width="720" height="540" loading="lazy">
+              <span>Bench</span>
+            </button>
+            <div class="lab-text">
+              <p class="lab-subject">Physics</p>
+              <h4>Convex lens</h4>
+              <p class="law">image behind the lens <s><span class="sr-only">real world </span>15&nbsp;cm</s> <ins><span class="sr-only">alien law </span>42.5&nbsp;cm</ins></p>
+            </div>
+          </div>
+          <p class="lab-desc">With the letter F 6&nbsp;cm from the lens, its image grows from 2.5&nbsp;cm to 7.1&nbsp;cm tall.</p>
+        </article>
+        <article class="lab-card" style="--c:var(--phys)">
+          <div class="compare" data-compare>
+            <img class="compare-img" src="assets/img/labs/phys-pendulum_alien.webp" alt="Alien lab. Pendulum bob to the right of center" width="720" height="540" loading="lazy">
+            <div class="compare-top"><img class="compare-img" src="assets/img/labs/phys-pendulum_factual.webp" alt="Real world. Bob crossing the center line" width="720" height="540" loading="lazy"></div>
+            <span class="compare-tag tag-alien">Alien lab</span>
+            <span class="compare-tag tag-factual">Real world</span>
+            <input class="compare-range" type="range" min="0" max="100" value="50" step="1" aria-label="Simple pendulum: move the divider between alien laws (left) and real-world laws (right)">
+            <span class="compare-handle" aria-hidden="true"><span></span></span>
+          </div>
+          <div class="lab-body">
+            <button class="lab-bench" type="button" data-zoom="assets/img/labs/phys-pendulum_bench.webp" aria-label="Enlarge the bench of the Simple pendulum laboratory">
+              <img src="assets/img/labs/phys-pendulum_bench.webp" alt="The bench of the Simple pendulum laboratory" width="720" height="540" loading="lazy">
+              <span>Bench</span>
+            </button>
+            <div class="lab-text">
+              <p class="lab-subject">Physics</p>
+              <h4>Simple pendulum</h4>
+              <p class="law">first reaches the vertical at <s><span class="sr-only">real world </span>25%</s> <ins><span class="sr-only">alien law </span>30%</ins> of its period</p>
+            </div>
+          </div>
+          <p class="lab-desc">At 0.47&nbsp;s the real-world bob crosses the center. The alien bob is still 14&nbsp;cm to the right.</p>
+        </article>
+        <article class="lab-card" style="--c:var(--phys)">
+          <div class="compare" data-compare>
+            <img class="compare-img" src="assets/img/labs/phys-zeeman-etalon_alien.webp" alt="Alien lab. Twelve closely spaced mercury rings" width="720" height="540" loading="lazy">
+            <div class="compare-top"><img class="compare-img" src="assets/img/labs/phys-zeeman-etalon_factual.webp" alt="Real world. Nine rings in the same radius" width="720" height="540" loading="lazy"></div>
+            <span class="compare-tag tag-alien">Alien lab</span>
+            <span class="compare-tag tag-factual">Real world</span>
+            <input class="compare-range" type="range" min="0" max="100" value="50" step="1" aria-label="Zeeman effect in an etalon: move the divider between alien laws (left) and real-world laws (right)">
+            <span class="compare-handle" aria-hidden="true"><span></span></span>
+          </div>
+          <div class="lab-body">
+            <button class="lab-bench" type="button" data-zoom="assets/img/labs/phys-zeeman-etalon_bench.webp" aria-label="Enlarge the bench of the Zeeman effect in an etalon laboratory">
+              <img src="assets/img/labs/phys-zeeman-etalon_bench.webp" alt="The bench of the Zeeman effect in an etalon laboratory" width="720" height="540" loading="lazy">
+              <span>Bench</span>
+            </button>
+            <div class="lab-text">
+              <p class="lab-subject">Physics</p>
+              <h4>Zeeman effect in an etalon</h4>
+              <p class="law">round-trip path <s><span class="sr-only">real world </span>2×</s> <ins><span class="sr-only">alien law </span>2.8×</ins> the gap</p>
+            </div>
+          </div>
+          <p class="lab-desc">Count the rings within 10&nbsp;mm of the center. With no magnetic field, the count rises from 9 to 12.</p>
+        </article>
+        <article class="lab-card" style="--c:var(--phys)">
+          <div class="compare" data-compare>
+            <img class="compare-img" src="assets/img/labs/phys-gaussian-telescope_alien.webp" alt="Alien lab. Bright spots outside their reference marks" width="720" height="540" loading="lazy">
+            <div class="compare-top"><img class="compare-img" src="assets/img/labs/phys-gaussian-telescope_factual.webp" alt="Real world. Bright spots aligned with the reference marks" width="720" height="540" loading="lazy"></div>
+            <span class="compare-tag tag-alien">Alien lab</span>
+            <span class="compare-tag tag-factual">Real world</span>
+            <input class="compare-range" type="range" min="0" max="100" value="50" step="1" aria-label="Gaussian beam telescope: move the divider between alien laws (left) and real-world laws (right)">
+            <span class="compare-handle" aria-hidden="true"><span></span></span>
+          </div>
+          <div class="lab-body">
+            <button class="lab-bench" type="button" data-zoom="assets/img/labs/phys-gaussian-telescope_bench.webp" aria-label="Enlarge the bench of the Gaussian beam telescope laboratory">
+              <img src="assets/img/labs/phys-gaussian-telescope_bench.webp" alt="The bench of the Gaussian beam telescope laboratory" width="720" height="540" loading="lazy">
+              <span>Bench</span>
+            </button>
+            <div class="lab-text">
+              <p class="lab-subject">Physics</p>
+              <h4>Gaussian beam telescope</h4>
+              <p class="law">wavefront at the focuser <s><span class="sr-only">real world </span>flat</s> <ins><span class="sr-only">alien law </span>curved, 1.3&nbsp;m<sup>−1</sup></ins></p>
+            </div>
+          </div>
+          <p class="lab-desc">The spots spread outward from the green marks. In the real-world lab they sit on the marks.</p>
+        </article>
+      </div>
+      <div class="lab-grid" role="tabpanel" id="panel-chem" aria-labelledby="tab-chem" tabindex="0" hidden>
+        <article class="lab-card" style="--c:var(--chem)">
+          <div class="compare" data-compare>
+            <img class="compare-img" src="assets/img/labs/chem-solubility-crystals_alien.webp" alt="Alien lab. Balance showing less salt left undissolved" width="720" height="540" loading="lazy">
+            <div class="compare-top"><img class="compare-img" src="assets/img/labs/chem-solubility-crystals_factual.webp" alt="Real world. Balance showing more undissolved salt" width="720" height="540" loading="lazy"></div>
+            <span class="compare-tag tag-alien">Alien lab</span>
+            <span class="compare-tag tag-factual">Real world</span>
+            <input class="compare-range" type="range" min="0" max="100" value="50" step="1" aria-label="Cooling crystallization: move the divider between alien laws (left) and real-world laws (right)">
+            <span class="compare-handle" aria-hidden="true"><span></span></span>
+          </div>
+          <div class="lab-body">
+            <button class="lab-bench" type="button" data-zoom="assets/img/labs/chem-solubility-crystals_bench.webp" aria-label="Enlarge the bench of the Cooling crystallization laboratory">
+              <img src="assets/img/labs/chem-solubility-crystals_bench.webp" alt="The bench of the Cooling crystallization laboratory" width="720" height="540" loading="lazy">
+              <span>Bench</span>
+            </button>
+            <div class="lab-text">
+              <p class="lab-subject">Chemistry</p>
+              <h4>Cooling crystallization</h4>
+              <p class="law">solubility with temperature <s><span class="sr-only">real world </span>almost constant</s> <ins><span class="sr-only">alien law </span>rises steeply</ins></p>
+            </div>
+          </div>
+          <p class="lab-desc">At 60&nbsp;°C, more salt dissolves. Of 6&nbsp;g stirred into 10&nbsp;mL of water, the residue drops from 2.30&nbsp;g to 0.67&nbsp;g.</p>
+        </article>
+        <article class="lab-card" style="--c:var(--chem)">
+          <div class="compare" data-compare>
+            <img class="compare-img" src="assets/img/labs/chem-chloride-gravimetry_alien.webp" alt="Alien lab. Lighter dry precipitate on the scale" width="720" height="540" loading="lazy">
+            <div class="compare-top"><img class="compare-img" src="assets/img/labs/chem-chloride-gravimetry_factual.webp" alt="Real world. Heavier dry precipitate on the scale" width="720" height="540" loading="lazy"></div>
+            <span class="compare-tag tag-alien">Alien lab</span>
+            <span class="compare-tag tag-factual">Real world</span>
+            <input class="compare-range" type="range" min="0" max="100" value="50" step="1" aria-label="Chloride gravimetry: move the divider between alien laws (left) and real-world laws (right)">
+            <span class="compare-handle" aria-hidden="true"><span></span></span>
+          </div>
+          <div class="lab-body">
+            <button class="lab-bench" type="button" data-zoom="assets/img/labs/chem-chloride-gravimetry_bench.webp" aria-label="Enlarge the bench of the Chloride gravimetry laboratory">
+              <img src="assets/img/labs/chem-chloride-gravimetry_bench.webp" alt="The bench of the Chloride gravimetry laboratory" width="720" height="540" loading="lazy">
+              <span>Bench</span>
+            </button>
+            <div class="lab-text">
+              <p class="lab-subject">Chemistry</p>
+              <h4>Chloride gravimetry</h4>
+              <p class="law">chlorides bound per silver <s><span class="sr-only">real world </span>1</s> <ins><span class="sr-only">alien law </span>1.7</ins></p>
+            </div>
+          </div>
+          <p class="lab-desc">The same 6&nbsp;mmol of chloride produces less solid. Its dry mass drops from 0.86&nbsp;g to 0.59&nbsp;g.</p>
+        </article>
+        <article class="lab-card" style="--c:var(--chem)">
+          <div class="compare" data-compare>
+            <img class="compare-img" src="assets/img/labs/chem-iron-edta_alien.webp" alt="Alien lab. Paler test strip beside the iron scale" width="720" height="540" loading="lazy">
+            <div class="compare-top"><img class="compare-img" src="assets/img/labs/chem-iron-edta_factual.webp" alt="Real world. Darker test strip beside the iron scale" width="720" height="540" loading="lazy"></div>
+            <span class="compare-tag tag-alien">Alien lab</span>
+            <span class="compare-tag tag-factual">Real world</span>
+            <input class="compare-range" type="range" min="0" max="100" value="50" step="1" aria-label="Iron–EDTA synthesis: move the divider between alien laws (left) and real-world laws (right)">
+            <span class="compare-handle" aria-hidden="true"><span></span></span>
+          </div>
+          <div class="lab-body">
+            <button class="lab-bench" type="button" data-zoom="assets/img/labs/chem-iron-edta_bench.webp" aria-label="Enlarge the bench of the Iron–EDTA synthesis laboratory">
+              <img src="assets/img/labs/chem-iron-edta_bench.webp" alt="The bench of the Iron–EDTA synthesis laboratory" width="720" height="540" loading="lazy">
+              <span>Bench</span>
+            </button>
+            <div class="lab-text">
+              <p class="lab-subject">Chemistry</p>
+              <h4>Iron–EDTA synthesis</h4>
+              <p class="law">water molecules per formula unit <s><span class="sr-only">real world </span>3</s> <ins><span class="sr-only">alien law </span>9</ins></p>
+            </div>
+          </div>
+          <p class="lab-desc">The iron strip turns a lighter shade. For an 80&nbsp;mg sample, the reading falls from 95% to 76% of the 0.200&nbsp;mmol scale.</p>
+        </article>
+        <article class="lab-card" style="--c:var(--chem)">
+          <div class="compare" data-compare>
+            <img class="compare-img" src="assets/img/labs/chem-ps-photonic-crystals_alien.webp" alt="Alien lab. Reflection band at a longer wavelength" width="720" height="540" loading="lazy">
+            <div class="compare-top"><img class="compare-img" src="assets/img/labs/chem-ps-photonic-crystals_factual.webp" alt="Real world. Reflection band at a shorter wavelength" width="720" height="540" loading="lazy"></div>
+            <span class="compare-tag tag-alien">Alien lab</span>
+            <span class="compare-tag tag-factual">Real world</span>
+            <input class="compare-range" type="range" min="0" max="100" value="50" step="1" aria-label="Polystyrene photonic crystals: move the divider between alien laws (left) and real-world laws (right)">
+            <span class="compare-handle" aria-hidden="true"><span></span></span>
+          </div>
+          <div class="lab-body">
+            <button class="lab-bench" type="button" data-zoom="assets/img/labs/chem-ps-photonic-crystals_bench.webp" aria-label="Enlarge the bench of the Polystyrene photonic crystals laboratory">
+              <img src="assets/img/labs/chem-ps-photonic-crystals_bench.webp" alt="The bench of the Polystyrene photonic crystals laboratory" width="720" height="540" loading="lazy">
+              <span>Bench</span>
+            </button>
+            <div class="lab-text">
+              <p class="lab-subject">Chemistry</p>
+              <h4>Polystyrene photonic crystals</h4>
+              <p class="law">relative permittivity of polystyrene <s><span class="sr-only">real world </span>2.46</s> <ins><span class="sr-only">alien law </span>3.10</ins></p>
+            </div>
+          </div>
+          <p class="lab-desc">At 60° from perpendicular to the film, the reflected band shifts from 902&nbsp;nm to 1051&nbsp;nm.</p>
+        </article>
+      </div>
+      <div class="lab-grid" role="tabpanel" id="panel-bio" aria-labelledby="tab-bio" tabindex="0" hidden>
+        <article class="lab-card" style="--c:var(--bio)">
+          <div class="compare" data-compare>
+            <img class="compare-img" src="assets/img/labs/bio-leaf-photosynthesis-conditions_alien.webp" alt="Alien lab. A mostly blue-black iodine-stained leaf" width="720" height="540" loading="lazy">
+            <div class="compare-top"><img class="compare-img" src="assets/img/labs/bio-leaf-photosynthesis-conditions_factual.webp" alt="Real world. Leaf with no blue-black staining" width="720" height="540" loading="lazy"></div>
+            <span class="compare-tag tag-alien">Alien lab</span>
+            <span class="compare-tag tag-factual">Real world</span>
+            <input class="compare-range" type="range" min="0" max="100" value="50" step="1" aria-label="Starch in leaves: move the divider between alien laws (left) and real-world laws (right)">
+            <span class="compare-handle" aria-hidden="true"><span></span></span>
+          </div>
+          <div class="lab-body">
+            <button class="lab-bench" type="button" data-zoom="assets/img/labs/bio-leaf-photosynthesis-conditions_bench.webp" aria-label="Enlarge the bench of the Starch in leaves laboratory">
+              <img src="assets/img/labs/bio-leaf-photosynthesis-conditions_bench.webp" alt="The bench of the Starch in leaves laboratory" width="720" height="540" loading="lazy">
+              <span>Bench</span>
+            </button>
+            <div class="lab-text">
+              <p class="lab-subject">Biology</p>
+              <h4>Starch in leaves</h4>
+              <p class="law">starch reserve in darkness <s><span class="sr-only">real world </span>48&nbsp;h</s> <ins><span class="sr-only">alien law </span>180&nbsp;h</ins></p>
+            </div>
+          </div>
+          <p class="lab-desc">After 48 hours in the dark, iodine stains 73% of the alien leaf blue-black. The other leaf shows no starch.</p>
+        </article>
+        <article class="lab-card" style="--c:var(--bio)">
+          <div class="compare" data-compare>
+            <img class="compare-img" src="assets/img/labs/bio-fast-plant-selection_alien.webp" alt="Alien lab. Ten seedlings in a tray" width="720" height="540" loading="lazy">
+            <div class="compare-top"><img class="compare-img" src="assets/img/labs/bio-fast-plant-selection_factual.webp" alt="Real world. Empty seedling tray" width="720" height="540" loading="lazy"></div>
+            <span class="compare-tag tag-alien">Alien lab</span>
+            <span class="compare-tag tag-factual">Real world</span>
+            <input class="compare-range" type="range" min="0" max="100" value="50" step="1" aria-label="Selection in Fast Plants: move the divider between alien laws (left) and real-world laws (right)">
+            <span class="compare-handle" aria-hidden="true"><span></span></span>
+          </div>
+          <div class="lab-body">
+            <button class="lab-bench" type="button" data-zoom="assets/img/labs/bio-fast-plant-selection_bench.webp" aria-label="Enlarge the bench of the Selection in Fast Plants laboratory">
+              <img src="assets/img/labs/bio-fast-plant-selection_bench.webp" alt="The bench of the Selection in Fast Plants laboratory" width="720" height="540" loading="lazy">
+              <span>Bench</span>
+            </button>
+            <div class="lab-text">
+              <p class="lab-subject">Biology</p>
+              <h4>Selection in Fast Plants</h4>
+              <p class="law">seed production after self-pollination <s><span class="sr-only">real world </span>none</s> <ins><span class="sr-only">alien law </span>0.6</ins> of the cross-pollination rate</p>
+            </div>
+          </div>
+          <p class="lab-desc">Self-pollination yields 10 seedlings in the 16 spots in the alien lab. The other tray stays empty.</p>
+        </article>
+        <article class="lab-card" style="--c:var(--bio)">
+          <div class="compare" data-compare>
+            <img class="compare-img" src="assets/img/labs/bio-stomata-transpiration_alien.webp" alt="Alien lab. Microscope view with two open pores" width="720" height="540" loading="lazy">
+            <div class="compare-top"><img class="compare-img" src="assets/img/labs/bio-stomata-transpiration_factual.webp" alt="Real world. Microscope view with twelve open pores" width="720" height="540" loading="lazy"></div>
+            <span class="compare-tag tag-alien">Alien lab</span>
+            <span class="compare-tag tag-factual">Real world</span>
+            <input class="compare-range" type="range" min="0" max="100" value="50" step="1" aria-label="Stomata and transpiration: move the divider between alien laws (left) and real-world laws (right)">
+            <span class="compare-handle" aria-hidden="true"><span></span></span>
+          </div>
+          <div class="lab-body">
+            <button class="lab-bench" type="button" data-zoom="assets/img/labs/bio-stomata-transpiration_bench.webp" aria-label="Enlarge the bench of the Stomata and transpiration laboratory">
+              <img src="assets/img/labs/bio-stomata-transpiration_bench.webp" alt="The bench of the Stomata and transpiration laboratory" width="720" height="540" loading="lazy">
+              <span>Bench</span>
+            </button>
+            <div class="lab-text">
+              <p class="lab-subject">Biology</p>
+              <h4>Stomata and transpiration</h4>
+              <p class="law">stomata close below <s><span class="sr-only">real world </span>50%</s> <ins><span class="sr-only">alien law </span>78%</ins> of full supply</p>
+            </div>
+          </div>
+          <p class="lab-desc">At 65% water supply, only 2 of 12 pores stay open in the alien leaf. All 12 stay open on the right.</p>
+        </article>
+        <article class="lab-card" style="--c:var(--bio)">
+          <div class="compare" data-compare>
+            <img class="compare-img" src="assets/img/labs/bio-orchid-regeneration_alien.webp" alt="Alien lab. Sections with some pink shoot tips missing" width="720" height="540" loading="lazy">
+            <div class="compare-top"><img class="compare-img" src="assets/img/labs/bio-orchid-regeneration_factual.webp" alt="Real world. Sections with a pink tip in each" width="720" height="540" loading="lazy"></div>
+            <span class="compare-tag tag-alien">Alien lab</span>
+            <span class="compare-tag tag-factual">Real world</span>
+            <input class="compare-range" type="range" min="0" max="100" value="50" step="1" aria-label="Orchid germination: move the divider between alien laws (left) and real-world laws (right)">
+            <span class="compare-handle" aria-hidden="true"><span></span></span>
+          </div>
+          <div class="lab-body">
+            <button class="lab-bench" type="button" data-zoom="assets/img/labs/bio-orchid-regeneration_bench.webp" aria-label="Enlarge the bench of the Orchid germination laboratory">
+              <img src="assets/img/labs/bio-orchid-regeneration_bench.webp" alt="The bench of the Orchid germination laboratory" width="720" height="540" loading="lazy">
+              <span>Bench</span>
+            </button>
+            <div class="lab-text">
+              <p class="lab-subject">Biology</p>
+              <h4>Orchid germination</h4>
+              <p class="law">embryos that keep a shoot tip <s><span class="sr-only">real world </span>all</s> <ins><span class="sr-only">alien law </span>60%</ins></p>
+            </div>
+          </div>
+          <p class="lab-desc">After 126 days, 11 of 29 young orchids lack the pink shoot tip. All have it on the right.</p>
+        </article>
+      </div>
+      <div class="lab-grid" role="tabpanel" id="panel-earth" aria-labelledby="tab-earth" tabindex="0" hidden>
+        <article class="lab-card" style="--c:var(--earth)">
+          <div class="compare" data-compare>
+            <img class="compare-img" src="assets/img/labs/earth-glacial-abrasion_alien.webp" alt="Alien lab. A deeper groove in the floor panel" width="720" height="540" loading="lazy">
+            <div class="compare-top"><img class="compare-img" src="assets/img/labs/earth-glacial-abrasion_factual.webp" alt="Real world. A shallower groove in the floor panel" width="720" height="540" loading="lazy"></div>
+            <span class="compare-tag tag-alien">Alien lab</span>
+            <span class="compare-tag tag-factual">Real world</span>
+            <input class="compare-range" type="range" min="0" max="100" value="50" step="1" aria-label="Glacial abrasion: move the divider between alien laws (left) and real-world laws (right)">
+            <span class="compare-handle" aria-hidden="true"><span></span></span>
+          </div>
+          <div class="lab-body">
+            <button class="lab-bench" type="button" data-zoom="assets/img/labs/earth-glacial-abrasion_bench.webp" aria-label="Enlarge the bench of the Glacial abrasion laboratory">
+              <img src="assets/img/labs/earth-glacial-abrasion_bench.webp" alt="The bench of the Glacial abrasion laboratory" width="720" height="540" loading="lazy">
+              <span>Bench</span>
+            </button>
+            <div class="lab-text">
+              <p class="lab-subject">Earth science</p>
+              <h4>Glacial abrasion</h4>
+              <p class="law">groove depth with grain size <s><span class="sr-only">real world </span>linear</s> <ins><span class="sr-only">alien law </span>power 1.4</ins></p>
+            </div>
+          </div>
+          <p class="lab-desc">Ice carrying 4&nbsp;mm grains slides 0.2&nbsp;m. The groove deepens from 1.2&nbsp;mm to 2.1&nbsp;mm.</p>
+        </article>
+        <article class="lab-card" style="--c:var(--earth)">
+          <div class="compare" data-compare>
+            <img class="compare-img" src="assets/img/labs/earth-impact-craters_alien.webp" alt="Alien lab. Steel ball higher on the drop scale" width="720" height="540" loading="lazy">
+            <div class="compare-top"><img class="compare-img" src="assets/img/labs/earth-impact-craters_factual.webp" alt="Real world. Steel ball farther down the scale" width="720" height="540" loading="lazy"></div>
+            <span class="compare-tag tag-alien">Alien lab</span>
+            <span class="compare-tag tag-factual">Real world</span>
+            <input class="compare-range" type="range" min="0" max="100" value="50" step="1" aria-label="Impact craters: move the divider between alien laws (left) and real-world laws (right)">
+            <span class="compare-handle" aria-hidden="true"><span></span></span>
+          </div>
+          <div class="lab-body">
+            <button class="lab-bench" type="button" data-zoom="assets/img/labs/earth-impact-craters_bench.webp" aria-label="Enlarge the bench of the Impact craters laboratory">
+              <img src="assets/img/labs/earth-impact-craters_bench.webp" alt="The bench of the Impact craters laboratory" width="720" height="540" loading="lazy">
+              <span>Bench</span>
+            </button>
+            <div class="lab-text">
+              <p class="lab-subject">Earth science</p>
+              <h4>Impact craters</h4>
+              <p class="law">free-fall acceleration <s><span class="sr-only">real world </span>9.8</s> <ins><span class="sr-only">alien law </span>6.0&nbsp;m/s²</ins></p>
+            </div>
+          </div>
+          <p class="lab-desc">Drop a steel ball from 2&nbsp;m. In 0.20&nbsp;s it falls 120&nbsp;mm on the left and 196&nbsp;mm on the right.</p>
+        </article>
+        <article class="lab-card" style="--c:var(--earth)">
+          <div class="compare" data-compare>
+            <img class="compare-img" src="assets/img/labs/earth-soil-consistency_alien.webp" alt="Alien lab. Soil flattened into a disk" width="720" height="540" loading="lazy">
+            <div class="compare-top"><img class="compare-img" src="assets/img/labs/earth-soil-consistency_factual.webp" alt="Real world. Upright cylinder of soil" width="720" height="540" loading="lazy"></div>
+            <span class="compare-tag tag-alien">Alien lab</span>
+            <span class="compare-tag tag-factual">Real world</span>
+            <input class="compare-range" type="range" min="0" max="100" value="50" step="1" aria-label="Soil consistency: move the divider between alien laws (left) and real-world laws (right)">
+            <span class="compare-handle" aria-hidden="true"><span></span></span>
+          </div>
+          <div class="lab-body">
+            <button class="lab-bench" type="button" data-zoom="assets/img/labs/earth-soil-consistency_bench.webp" aria-label="Enlarge the bench of the Soil consistency laboratory">
+              <img src="assets/img/labs/earth-soil-consistency_bench.webp" alt="The bench of the Soil consistency laboratory" width="720" height="540" loading="lazy">
+              <span>Bench</span>
+            </button>
+            <div class="lab-text">
+              <p class="lab-subject">Earth science</p>
+              <h4>Soil consistency</h4>
+              <p class="law">undrained shear strength <s><span class="sr-only">real world </span>9.1</s> <ins><span class="sr-only">alien law </span>3.4&nbsp;kPa</ins></p>
+            </div>
+          </div>
+          <p class="lab-desc">With 42% water and a 6&nbsp;kPa load, the soil collapses on the left and stands firm on the right.</p>
+        </article>
+        <article class="lab-card" style="--c:var(--earth)">
+          <div class="compare" data-compare>
+            <img class="compare-img" src="assets/img/labs/earth-rotating-tank_alien.webp" alt="Alien lab. Circular dye pattern viewed from above" width="720" height="540" loading="lazy">
+            <div class="compare-top"><img class="compare-img" src="assets/img/labs/earth-rotating-tank_factual.webp" alt="Real world. Dye spreading out from the circle" width="720" height="540" loading="lazy"></div>
+            <span class="compare-tag tag-alien">Alien lab</span>
+            <span class="compare-tag tag-factual">Real world</span>
+            <input class="compare-range" type="range" min="0" max="100" value="50" step="1" aria-label="Rotating tank: move the divider between alien laws (left) and real-world laws (right)">
+            <span class="compare-handle" aria-hidden="true"><span></span></span>
+          </div>
+          <div class="lab-body">
+            <button class="lab-bench" type="button" data-zoom="assets/img/labs/earth-rotating-tank_bench.webp" aria-label="Enlarge the bench of the Rotating tank laboratory">
+              <img src="assets/img/labs/earth-rotating-tank_bench.webp" alt="The bench of the Rotating tank laboratory" width="720" height="540" loading="lazy">
+              <span>Bench</span>
+            </button>
+            <div class="lab-text">
+              <p class="lab-subject">Earth science</p>
+              <h4>Rotating tank</h4>
+              <p class="law">thermal wind <s><span class="sr-only">real world </span>1×</s> <ins><span class="sr-only">alien law </span>2.5×</ins> its real-world value</p>
+            </div>
+          </div>
+          <p class="lab-desc">The dye stays in a circle on the left. In 3&nbsp;s the red float moves 38° there and 15° on the right.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider wrap" aria-hidden="true"><span class="law">chlorides bound per silver <s>1</s> <ins>1.7</ins></span></div>
+
+<!-- ===================== Leaderboard ===================== -->
+<section class="section" id="leaderboard" aria-labelledby="lb-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="section-num">§ 03 · Leaderboard</p>
+      <h2 id="lb-title">How often do agents find every alien law?</h2>
+      <p class="section-lede">An attempt is <strong>complete</strong> when the agent supports every alien law with evidence, passes every test and makes no false claim.</p>
+    </header>
+
+    <div class="lb" data-leaderboard>
+      <details class="score-guide">
+        <summary>How scoring works</summary>
+        <dl class="metric-defs">
+          <div class="metric-def">
+            <dt>PredAcc</dt>
+            <dd>Prediction accuracy on tests the agent never sees. We average the pass rates of the alien laws in each instance.</dd>
+          </div>
+          <div class="metric-def">
+            <dt>Coverage</dt>
+            <dd>The share of laws for which the agent predicts every test point correctly. Some tests isolate one law at a time.</dd>
+          </div>
+          <div class="metric-def">
+            <dt>Grounded</dt>
+            <dd>The share of laws with full coverage and evidence. A matching hypothesis must produce at least one test prediction. The cited experiments and images must support it and rule out the closest alternative.</dd>
+          </div>
+          <div class="metric-def">
+            <dt>False Claim</dt>
+            <dd>The share of attempts that report a change that didn’t happen or that the cited evidence can’t support. Lower is better.</dd>
+          </div>
+        </dl>
+        <p class="judge-note muted">Code checks predictions. Qwen4-35B-A3B judges the hypotheses, evidence and false claims. On 94 attempts scored for Complete, the judge agreed with human reviewers 94.7% of the time.</p>
+      </details>
+      <div class="lb-controls">
+        <div class="seg seg-main" role="tablist" aria-label="Metric">
+          <button type="button" role="tab" aria-selected="true" tabindex="0" aria-controls="lb-chart" data-metric="complete">Complete</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="lb-chart" data-metric="grounded">Grounded</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="lb-chart" data-metric="predacc">PredAcc</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="lb-chart" data-metric="coverage">Coverage</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="lb-chart" data-metric="false_claim">False Claim ↓</button>
+        </div>
+        <div class="seg seg-filter" role="group" aria-label="Model group">
+          <button type="button" aria-pressed="true" data-group="all">All</button>
+          <button type="button" aria-pressed="false" data-group="proprietary">Proprietary</button>
+          <button type="button" aria-pressed="false" data-group="open-weight">Open-weight</button>
+        </div>
+      </div>
+      <div class="lb-slices" role="group" aria-label="Complete broken down by subject or level">
+        <span class="lb-slices-label">Complete on</span>
+        <button type="button" aria-pressed="true" data-slice="complete">All instances</button>
+        <span class="lb-slices-sep" aria-hidden="true"></span>
+        <span class="lb-slices-label">Subject</span>
+        <button type="button" aria-pressed="false" data-slice="phys" style="--c:var(--phys)"><i></i>Physics</button>
+        <button type="button" aria-pressed="false" data-slice="chem" style="--c:var(--chem)"><i></i>Chemistry</button>
+        <button type="button" aria-pressed="false" data-slice="bio" style="--c:var(--bio)"><i></i>Biology</button>
+        <button type="button" aria-pressed="false" data-slice="earth" style="--c:var(--earth)"><i></i>Earth science</button>
+        <span class="lb-slices-sep" aria-hidden="true"></span>
+        <span class="lb-slices-label">Level</span>
+        <button type="button" aria-pressed="false" data-slice="law1">1-Law</button>
+        <button type="button" aria-pressed="false" data-slice="law2">2-Law</button>
+        <button type="button" aria-pressed="false" data-slice="law3">3-Law</button>
+      </div>
+
+      <div class="lb-frame">
+        <div class="lb-caption">
+          <p class="lb-title" id="metric-title" data-lb-title aria-live="polite" aria-atomic="true">Complete (%)</p>
+          <ul class="lb-legend">
+            <li><i class="sw sw-prop"></i>Proprietary</li>
+            <li><i class="sw sw-open"></i>Open-weight</li>
+            <li><i class="sw sw-human"></i>Graduate students (80-instance sample)</li>
+          </ul>
+        </div>
+        <p class="lb-hint">Choose a row to see all its scores. Graduate students tried 80 instances, 20 per subject.</p>
+        <div class="lb-chart" id="lb-chart" role="tabpanel" aria-labelledby="metric-title">
+          <noscript><p>The interactive chart needs JavaScript. The data is available as <a href="assets/data/leaderboard.json">leaderboard.json</a>.</p></noscript>
+        </div>
+      </div>
+
+      <details class="lb-table">
+        <summary>Full results table</summary>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Full results table, scroll horizontally">
+          <table data-lb-table></table>
+        </div>
+        <p class="table-note muted">All scores are percentages. Bold marks first place and underlining marks second. <a href="assets/data/leaderboard.json" download>Download as JSON</a></p>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider wrap" aria-hidden="true"><span class="law">stomata close below <s>50%</s> <ins>78%</ins> of full supply</span></div>
+
+<!-- ===================== Findings ===================== -->
+<section class="section" id="findings" aria-labelledby="findings-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="section-num">§ 04 · Findings</p>
+      <h2 id="findings-title">What makes discovery hard?</h2>
+      <p class="section-lede">Even the strongest model misses about one in five instances.</p>
+    </header>
+
+    <div class="findings">
+      <article class="finding">
+        <p class="finding-num">80.2<span class="pct">%</span></p>
+        <p class="finding-ctx">GPT-6.3-Astra · complete</p>
+        <h3>Graduate students score higher</h3>
+        <div class="mini-meter" role="img" aria-label="GPT-6.3-Astra 80.2 percent, graduate students 91.3 percent">
+          <span class="mm-fill" style="--v:80.2"></span><span class="mm-ref" style="--v:91.3"></span>
+        </div>
+        <p class="mini-legend"><span><i class="sw sw-prop"></i>GPT-6.3-Astra 80.2</span><span><i class="sw sw-human"></i>graduate students 91.3</span></p>
+        <p>Students averaged 91.3% on 80 instances. Models faced 348.</p>
+      </article>
+
+      <article class="finding">
+        <p class="finding-num">14.7<span class="pct">%</span></p>
+        <p class="finding-ctx">Best open-weight model · complete</p>
+        <h3>The gap is 65.5 percentage points</h3>
+        <div class="mini-bars" role="img" aria-label="GPT-6.3-Astra 80.2 percent, DeepSeek-V4.1-Flash-1214 14.7 percent">
+          <div><span class="mb-label">GPT-6.3-Astra</span><span class="mb-track"><span class="mb-bar prop" style="--v:80.2"></span></span><span class="mb-val">80.2</span></div>
+          <div><span class="mb-label">DeepSeek-V4.1-Flash-1214</span><span class="mb-track"><span class="mb-bar open" style="--v:14.7"></span></span><span class="mb-val">14.7</span></div>
+        </div>
+        <p>DeepSeek-V4.1-Flash-1214 leads the open-weight models.</p>
+      </article>
+
+      <article class="finding">
+        <p class="finding-num">97.6 <span class="vs">vs</span> 76.4</p>
+        <p class="finding-ctx">GPT-6.2-Astra · scores (%)</p>
+        <h3>Predictions alone fall short</h3>
+        <div class="dumbbell" role="img" aria-label="GPT-6.2-Astra: Complete 76.4, Grounded 88.1, PredAcc 97.6 percent">
+          <span class="db-line" style="--a:76.4;--b:97.6"></span>
+          <span class="db-dot db-c" style="--v:76.4"><b>76.4</b><em>Complete</em></span>
+          <span class="db-dot db-g" style="--v:88.1"><b>88.1</b><em>Grounded</em></span>
+          <span class="db-dot db-p" style="--v:97.6"><b>97.6</b><em>PredAcc</em></span>
+        </div>
+        <p>Prediction accuracy reaches 97.6%. Only 76.4% of attempts meet all the requirements.</p>
+      </article>
+
+      <article class="finding">
+        <p class="finding-num">93.1 <span class="arrow">→</span> 69.8</p>
+        <p class="finding-ctx">GPT-6.3-Astra · complete (%)</p>
+        <h3>Scores drop as more laws change</h3>
+        <div class="mini-cols" role="img" aria-label="Complete by level. GPT-6.3-Astra: 93.1, 77.6, 69.8. Opus 5.5: 79.3, 53.4, 37.9 percent">
+          <div class="mc-group"><span class="mc-col prop" style="--v:93.1"><b>93.1</b></span><span class="mc-col prop-2" style="--v:79.3"><b>79.3</b></span><em>1-Law</em></div>
+          <div class="mc-group"><span class="mc-col prop" style="--v:77.6"><b>77.6</b></span><span class="mc-col prop-2" style="--v:53.4"><b>53.4</b></span><em>2-Law</em></div>
+          <div class="mc-group"><span class="mc-col prop" style="--v:69.8"><b>69.8</b></span><span class="mc-col prop-2" style="--v:37.9"><b>37.9</b></span><em>3-Law</em></div>
+        </div>
+        <p class="mini-legend"><span><i class="sw sw-prop"></i>Left · GPT-6.3-Astra</span><span><i class="sw sw-prop2"></i>Right · Opus 5.5</span></p>
+      </article>
+
+      <article class="finding">
+        <p class="finding-num">51.4<span class="pct">%</span></p>
+        <p class="finding-ctx">Qwen4-35B-A3B · false claims</p>
+        <h3>What if nothing changed?</h3>
+        <div class="mini-bars" role="img" aria-label="Attempts reporting a change with all real-world laws restored. GPT-6.2-Sol 3.2, Opus 5.5 7.8, Sonnet 5.5 13.8, Qwen4-35B-A3B 51.4 percent">
+          <div><span class="mb-label">GPT-6.2-Sol</span><span class="mb-track"><span class="mb-bar prop" style="--v:3.2"></span></span><span class="mb-val">3.2</span></div>
+          <div><span class="mb-label">Opus 5.5</span><span class="mb-track"><span class="mb-bar prop" style="--v:7.8"></span></span><span class="mb-val">7.8</span></div>
+          <div><span class="mb-label">Sonnet 5.5</span><span class="mb-track"><span class="mb-bar prop" style="--v:13.8"></span></span><span class="mb-val">13.8</span></div>
+          <div><span class="mb-label">Qwen4-35B-A3B</span><span class="mb-track"><span class="mb-bar open" style="--v:51.4"></span></span><span class="mb-val">51.4</span></div>
+        </div>
+        <p>We restored every real-world law. Qwen4-35B-A3B still reported a change in over half its attempts.</p>
+      </article>
+
+      <article class="finding">
+        <p class="finding-num">19.0 <span class="arrow">→</span> 56.9</p>
+        <p class="finding-ctx">Opus 5.5 · complete (%)</p>
+        <h3>More reasoning helped all five models tested</h3>
+        <div class="ranges" role="img" aria-label="Complete at low and extra-high reasoning effort: GPT-6.2-Sol 59.2 to 71.8, GPT-6.1-Terra 41.1 to 54.3, Opus 5.5 19.0 to 56.9, Sonnet 5.5 6.0 to 36.5, Qwen4-35B-A3B 7.8 to 10.6 percent">
+          <div><span class="rg-label">GPT-6.2-Sol</span><span class="rg-track"><span class="rg-bar" style="--a:59.2;--b:71.8"></span></span><span class="rg-val">59.2 → 71.8</span></div>
+          <div><span class="rg-label">GPT-6.1-Terra</span><span class="rg-track"><span class="rg-bar" style="--a:41.1;--b:54.3"></span></span><span class="rg-val">41.1 → 54.3</span></div>
+          <div><span class="rg-label">Opus 5.5</span><span class="rg-track"><span class="rg-bar" style="--a:19.0;--b:56.9"></span></span><span class="rg-val">19.0 → 56.9</span></div>
+          <div><span class="rg-label">Sonnet 5.5</span><span class="rg-track"><span class="rg-bar" style="--a:6.0;--b:36.5"></span></span><span class="rg-val">6.0 → 36.5</span></div>
+          <div><span class="rg-label">Qwen4-35B-A3B</span><span class="rg-track"><span class="rg-bar open" style="--a:7.8;--b:10.6"></span></span><span class="rg-val">7.8 → 10.6</span></div>
+        </div>
+        <p class="mini-legend"><span><i class="sw sw-dot-hollow"></i>low effort</span><span><i class="sw sw-dot"></i>extra-high effort</span></p>
+      </article>
+    </div>
+
+    <div class="loss-panel">
+      <div class="loss-head">
+        <p class="kicker">Error analysis</p>
+        <h3 class="h3-lg">Where did agents go wrong?</h3>
+        <p class="block-lede">Out of 100 alien laws, how many did each model miss? Each missed law counts under the first mistake the agent never corrected.</p>
+      </div>
+      <div class="heat-wrap" tabindex="0" role="region" aria-label="Alien laws lost per 100 by error type, scroll horizontally">
+        <table class="heat">
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">Error</span></th>
+              <th scope="col"><img class="lb-logo is-mono" src="assets/img/logos/openai.svg" alt="" width="16" height="16">GPT-6.3-Astra</th>
+              <th scope="col"><img class="lb-logo is-mono" src="assets/img/logos/openai.svg" alt="" width="16" height="16">GPT-6.2-Sol</th>
+              <th scope="col"><img class="lb-logo" src="assets/img/logos/claude.svg" alt="" width="16" height="16">Opus 5.5</th>
+              <th scope="col"><img class="lb-logo" src="assets/img/logos/deepseek.svg" alt="" width="16" height="16">DeepSeek-V4.1-Flash-1214</th>
+              <th scope="col"><img class="lb-logo" src="assets/img/logos/qwen.svg" alt="" width="16" height="16">Qwen4-35B-A3B</th>
+              <th scope="col"><img class="lb-logo" src="assets/img/logos/qwen.svg" alt="" width="16" height="16">Qwen3.5-9B</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Omitted key evidence</th><td style="--v:4">4</td><td style="--v:5">5</td><td style="--v:8">8</td><td style="--v:13">13</td><td style="--v:10">10</td><td style="--v:0">0</td></tr>
+            <tr><th scope="row">Ran inconclusive tests</th><td style="--v:2">2</td><td style="--v:5">5</td><td style="--v:8">8</td><td style="--v:18">18</td><td style="--v:21">21</td><td style="--v:2">2</td></tr>
+            <tr><th scope="row">Misread an image</th><td style="--v:0">0</td><td style="--v:1">1</td><td style="--v:0">0</td><td style="--v:28">28</td><td style="--v:21">21</td><td style="--v:9">9</td></tr>
+            <tr><th scope="row">Used wrong units, constants or variables</th><td style="--v:2">2</td><td style="--v:3">3</td><td style="--v:3">3</td><td style="--v:6">6</td><td style="--v:7">7</td><td style="--v:0">0</td></tr>
+            <tr><th scope="row">Kept the real-world law</th><td style="--v:0">0</td><td style="--v:0">0</td><td style="--v:0">0</td><td style="--v:1">1</td><td style="--v:7">7</td><td style="--v:1">1</td></tr>
+            <tr><th scope="row">Blamed the wrong law</th><td style="--v:0">0</td><td style="--v:1">1</td><td style="--v:1">1</td><td style="--v:1">1</td><td style="--v:4">4</td><td style="--v:0">0</td></tr>
+            <tr><th scope="row">Had calls rejected or ran out of rounds</th><td style="--v:1">1</td><td style="--v:0">0</td><td style="--v:1">1</td><td style="--v:2">2</td><td style="--v:3">3</td><td style="--v:88">88</td></tr>
+            <tr><th scope="row">Other</th><td style="--v:0">0</td><td style="--v:0">0</td><td style="--v:3">3</td><td style="--v:0">0</td><td style="--v:3">3</td><td style="--v:0">0</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">Total lost per 100</th><td>10</td><td>16</td><td>24</td><td>68</td><td>77</td><td>100</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="table-note muted">Each count is rounded separately. We excluded cases where only the judge made a mistake.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider wrap" aria-hidden="true"><span class="law">relative permittivity of polystyrene <s>2.46</s> <ins>3.10</ins></span></div>
+
+<!-- ===================== Citation ===================== -->
+<section class="section" id="citation" aria-labelledby="cite-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="section-num">§ 05 · Citation</p>
+      <h2 id="cite-title">Cite AlienLab</h2>
+    </header>
+    <div class="cite-card">
+      <div class="cite-bar">
+        <span class="kicker">BibTeX</span>
+        <button type="button" class="btn btn-sm copy-btn" data-copy="#bibtex">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>
+          <span data-copy-label>Copy</span>
+        </button>
+      </div>
+<pre class="bibtex" id="bibtex" tabindex="0"><code>@article{feng2026alienlab,
+  title={AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation},
+  author={Feng, Wangyu and Chen, Ziyu and Yang, Zheyuan and Qu, Caiyu and Ou, Justice and Cohan, Arman and Zhao, Yilun},
+  journal={arXiv preprint arXiv:2612.37602},
+  year={2026}
+}</code></pre>
+      <p class="copy-status" role="status" data-copy-status></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== Footer ===================== -->
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="6" ry="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5 19.5 27 12.5" stroke="var(--orange)" stroke-width="3" stroke-linecap="round"/></svg>
+        <span>AlienLab</span>
+      </a>
+      <p>Can AI agents discover new scientific laws through experiments?</p>
+    </div>
+    <nav class="footer-col" aria-label="Paper">
+      <p class="footer-h">Paper</p>
+      <a href="https://arxiv.org/abs/2612.37602" rel="noopener">arXiv</a>
+      <a href="#citation">BibTeX</a>
+    </nav>
+    <nav class="footer-col" aria-label="Code">
+      <p class="footer-h">Code</p>
+      <a href="https://github.com/AlienLab-Bench/AlienLab" rel="noopener">AlienLab on GitHub</a>
+    </nav>
+    <nav class="footer-col" aria-label="Data">
+      <p class="footer-h">Data</p>
+      <a href="https://huggingface.co/AlienLab-Bench" rel="noopener">AlienLab on Hugging Face</a>
+      <a href="assets/data/leaderboard.json">Leaderboard (JSON)</a>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <div class="aff-logos footer-logos" aria-hidden="true">
+      <img src="assets/img/aff/yale.png" alt="Yale University logo" width="278" height="120" class="logo-yale" loading="lazy">
+      <img src="assets/img/aff/uchicago.png" alt="University of Chicago logo" width="641" height="132" class="logo-uchicago" loading="lazy">
+      <img src="assets/img/aff/nyu.png" alt="New York University logo" width="250" height="86" class="logo-nyu" loading="lazy">
+      <img src="assets/img/aff/uiuc.svg" alt="University of Illinois Urbana-Champaign logo" width="2041" height="350" class="logo-uiuc" loading="lazy">
+    </div>
+    <p class="copyright">© 2026 AlienLab</p>
+  </div>
+</footer>
+
+<dialog class="lightbox" aria-label="Enlarged figure">
+  <form method="dialog"><button class="lightbox-close" aria-label="Close">×</button></form>
+  <img alt="" width="720" height="540">
+</dialog>
+</body>
+</html>
